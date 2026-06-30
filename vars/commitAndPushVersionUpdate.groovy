@@ -7,6 +7,7 @@ def call(String gitRepo, String credentialsId, String branch) {
         sh "git remote set-url origin https://${USERNAME}:${PASSWORD}@${gitRepo}"
         sh 'git add .'
         sh 'git commit -m "ci: version bump"'
+        sh "git pull --rebase origin ${branch}"
         sh "git push origin HEAD:${branch}"
 
         sh 'git config --unset user.email'
