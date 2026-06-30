@@ -8,7 +8,7 @@ def call(String gitRepo, String credentialsId, String branch) {
         sh 'git add .'
         sh 'git add app/package.json app/package-lock.json'
         sh 'git commit -m "ci: version bump"'
-        sh "git push origin HEAD:${branch}"
+        sh "git push --force origin HEAD:${branch}"
 
         sh 'git config --unset user.email'
         sh 'git config --unset user.name'
